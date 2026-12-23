@@ -10,54 +10,66 @@ All notebooks are self-contained and installable with a single `pip` command.
 ## Installation
 
 ```bash
-pip install turkicnlp                    # core (tokenisation, transliteration)
-pip install "turkicnlp[stanza]"          # + neural POS, lemma, depparse, NER
-pip install "turkicnlp[nllb]"            # + cross-lingual embeddings & translation
-pip install "turkicnlp[all]"             # all optional extras
-pip install scikit-learn matplotlib      # required for notebooks 27–29, 32
-# Notebook 33 (speech recognition) needs a separate environment, Python 3.10–3.12:
-#   python3.10 -m venv venv-asr && source venv-asr/bin/activate
-#   pip install "turkicnlp[all,asr]" jupyter ipykernel ipywidgets
+pip install -U "turkicnlp>=0.6.2" "torch<2.16"    # all components, speech recognition included
+pip install jupyter ipykernel ipywidgets
+pip install scikit-learn matplotlib               # notebooks 26–29
 ```
+
+or `pip install -r requirements.txt` in a copy of this repository.
+
+- **Python 3.11 or later** on Linux, macOS or Windows. The former extras (`turkicnlp[stanza]`, `[nllb]`, `[all]`, `[asr]`)
+  are no longer needed, and speech recognition no longer needs a separate environment.
+- **PyTorch below 2.16:** version 2.16 (December 2026) cannot load the Stanza models for POS tagging, lemmas, parsing
+  and NER.
+- Models and data are downloaded on first use into `~/.turkicnlp/models/`. The NLLB-200 (embeddings, translation) and
+  speech models take several gigabytes.
+- Speech recognition does not work on Macs with Intel processors.
+
+The notebooks are written for **TurkicNLP 0.6.2** and TurkicLex data of 23 December 2026.
 
 ---
 
 ## Part 1 — Per-language Notebooks (24 notebooks)
 
-One notebook per Turkic language, demonstrating every processing component
-available for that language.
+One notebook per Turkic language, demonstrating the main processing components
+available for that language. Every notebook has a section on the TurkicLex dictionary.
 
 | # | Notebook | ISO | Script(s) | Branch | Components |
 |---|----------|-----|-----------|--------|------------|
-| 01 | [Turkish](notebooks/01_turkish.ipynb) | `tur` | Latin | Oghuz | tok · morph · pos · lemma · dep · NER · emb · trans |
-| 02 | [Kazakh](notebooks/02_kazakh.ipynb) | `kaz` | Cyrillic / Latin | Kipchak | tok · morph · pos · lemma · dep · NER · emb · trans |
-| 03 | [Kyrgyz](notebooks/03_kyrgyz.ipynb) | `kir` | Cyrillic | Kipchak | tok · morph · pos · lemma · dep · emb · trans |
-| 04 | [Uyghur](notebooks/04_uyghur.ipynb) | `uig` | Arabic / Latin (ULY) | Karluk | tok · morph · pos · lemma · dep · translit · emb · trans |
-| 05 | [Uzbek](notebooks/05_uzbek.ipynb) | `uzb` | Latin / Cyrillic | Karluk | tok · morph · pos · lemma · dep · translit · emb · trans |
-| 06 | [Azerbaijani](notebooks/06_azerbaijani.ipynb) | `aze` | Latin / Cyrillic | Oghuz | tok · morph · pos · lemma · dep · translit · emb · trans |
-| 07 | [Tatar](notebooks/07_tatar.ipynb) | `tat` | Cyrillic / Zamanälif | Kipchak | tok · morph · pos · lemma · dep · translit · emb · trans |
-| 08 | [Ottoman Turkish](notebooks/08_ottoman_turkish.ipynb) | `ota` | Arabic | Historical | tok · pos · lemma · dep · translit · emb · trans |
-| 09 | [Bashkir](notebooks/09_bashkir.ipynb) | `bak` | Cyrillic | Kipchak | tok · morph · pos · lemma · dep · emb · trans |
-| 10 | [Turkmen](notebooks/10_turkmen.ipynb) | `tuk` | Latin / Cyrillic | Oghuz | tok · morph · pos · lemma · dep · translit · emb · trans |
-| 11 | [Crimean Tatar](notebooks/11_crimean_tatar.ipynb) | `crh` | Latin / Cyrillic | Kipchak | tok · morph · translit · emb · trans |
-| 12 | [Karakalpak](notebooks/12_karakalpak.ipynb) | `kaa` | Latin / Cyrillic | Kipchak | tok · morph · translit · emb · trans |
-| 13 | [Nogai](notebooks/13_nogai.ipynb) | `nog` | Cyrillic | Kipchak | tok · morph · emb · trans |
-| 14 | [Kumyk](notebooks/14_kumyk.ipynb) | `kum` | Cyrillic | Kipchak | tok · morph · emb · trans |
-| 15 | [Karachay-Balkar](notebooks/15_karachay_balkar.ipynb) | `krc` | Cyrillic | Kipchak | tok · morph · emb · trans |
-| 16 | [Sakha (Yakut)](notebooks/16_sakha.ipynb) | `sah` | Cyrillic | Siberian | tok · morph · emb · trans |
-| 17 | [Chuvash](notebooks/17_chuvash.ipynb) | `chv` | Cyrillic | Oghur | tok · morph · emb · trans |
-| 18 | [Altai](notebooks/18_altai.ipynb) | `alt` | Cyrillic | Siberian | tok · emb · trans |
-| 19 | [Tuvan](notebooks/19_tuvan.ipynb) | `tyv` | Cyrillic | Siberian | tok · emb · trans |
-| 20 | [Khakas](notebooks/20_khakas.ipynb) | `kjh` | Cyrillic | Siberian | tok · emb · trans |
-| 21 | [Gagauz](notebooks/21_gagauz.ipynb) | `gag` | Latin | Oghuz | tok · morph · emb · trans |
-| 22 | [Iranian Azerbaijani](notebooks/22_iranian_azerbaijani.ipynb) | `azb` | Arabic | Oghuz | tok · emb · trans |
-| 23 | [Old Turkish](notebooks/23_old_turkish.ipynb) | `otk` | Old Turkic Runic | Historical | tok · emb |
-| 24 | [Khalaj](notebooks/24_khalaj.ipynb) | `klj` | Arabic | Arghu | tok · emb · trans |
+| 01 | [Turkish](notebooks/01_turkish.ipynb) | `tur` | Latin | Oghuz | tok · morph · pos · lemma · dep · NER · lex · emb · trans |
+| 02 | [Kazakh](notebooks/02_kazakh.ipynb) | `kaz` | Cyrillic / Latin | Kipchak | tok · translit · morph · pos · lemma · dep · NER · lex · emb · trans |
+| 03 | [Kyrgyz](notebooks/03_kyrgyz.ipynb) | `kir` | Cyrillic | Kipchak | tok · translit · morph · pos · lemma · dep · lex · trans |
+| 04 | [Uyghur](notebooks/04_uyghur.ipynb) | `uig` | Arabic / Latin (ULY) | Karluk | tok · translit · morph · pos · lemma · dep · lex · trans |
+| 05 | [Uzbek](notebooks/05_uzbek.ipynb) | `uzb` | Latin / Cyrillic | Karluk | tok · translit · morph · pos · lemma · dep · lex · trans |
+| 06 | [Azerbaijani](notebooks/06_azerbaijani.ipynb) | `aze` | Latin / Cyrillic | Oghuz | tok · translit · morph · pos · lemma · dep · lex · trans |
+| 07 | [Tatar](notebooks/07_tatar.ipynb) | `tat` | Cyrillic / Zamanälif | Kipchak | tok · translit · morph · pos · lemma · dep · lex · trans |
+| 08 | [Ottoman Turkish](notebooks/08_ottoman_turkish.ipynb) | `ota` | Arabic / Latin transcription | Historical | tok · translit · pos · lemma · dep · lex |
+| 09 | [Bashkir](notebooks/09_bashkir.ipynb) | `bak` | Cyrillic | Kipchak | tok · translit · morph · pos · lemma · dep · lex · trans |
+| 10 | [Turkmen](notebooks/10_turkmen.ipynb) | `tuk` | Latin / Cyrillic | Oghuz | tok · translit · morph · pos · lemma · dep · lex · trans |
+| 11 | [Crimean Tatar](notebooks/11_crimean_tatar.ipynb) | `crh` | Latin / Cyrillic | Kipchak | tok · translit · morph · lex · trans |
+| 12 | [Karakalpak](notebooks/12_karakalpak.ipynb) | `kaa` | Latin / Cyrillic | Kipchak | tok · translit · morph · lex |
+| 13 | [Nogai](notebooks/13_nogai.ipynb) | `nog` | Cyrillic | Kipchak | tok · translit · morph · lex |
+| 14 | [Kumyk](notebooks/14_kumyk.ipynb) | `kum` | Cyrillic | Kipchak | tok · translit · morph · lex |
+| 15 | [Karachay-Balkar](notebooks/15_karachay_balkar.ipynb) | `krc` | Cyrillic | Kipchak | tok · translit · morph · lex |
+| 16 | [Sakha (Yakut)](notebooks/16_sakha.ipynb) | `sah` | Cyrillic | Siberian | tok · translit · morph · lex |
+| 17 | [Chuvash](notebooks/17_chuvash.ipynb) | `chv` | Cyrillic | Oghur | tok · translit · morph · lex |
+| 18 | [Altai](notebooks/18_altai.ipynb) | `alt` | Cyrillic | Siberian | tok · translit · morph · lex |
+| 19 | [Tuvan](notebooks/19_tuvan.ipynb) | `tyv` | Cyrillic | Siberian | tok · translit · morph · lex |
+| 20 | [Khakas](notebooks/20_khakas.ipynb) | `kjh` | Cyrillic | Siberian | tok · translit · morph · lex |
+| 21 | [Gagauz](notebooks/21_gagauz.ipynb) | `gag` | Latin | Oghuz | tok · morph · lex |
+| 22 | [Iranian Azerbaijani](notebooks/22_iranian_azerbaijani.ipynb) | `azb` | Arabic | Oghuz | tok · translit · lemma · lex · trans |
+| 23 | [Old Turkic](notebooks/23_old_turkish.ipynb) | `otk` | Old Turkic Runic / Latin | Historical | tok · translit · lemma · lex |
+| 24 | [Khalaj](notebooks/24_khalaj.ipynb) | `klj` | Latin (transcription) | Arghu | tok · translit · neural morph · lex |
 
 **Key:** tok = tokenise, morph = morphological analysis (Apertium FST),
 pos = POS tagging, lemma = lemmatisation, dep = dependency parsing,
 NER = named entity recognition, translit = script transliteration,
-emb = NLLB-200 sentence embeddings, trans = machine translation.
+lex = dictionary look-up in TurkicLex, emb = NLLB-200 sentence embeddings, trans = machine translation (NLLB-200).
+
+NLLB-200 covers 11 of the languages (`tur`, `aze`, `azb`, `tuk`, `kaz`, `kir`, `tat`, `bak`, `crh`, `uzb`, `uig`). For the
+others, TurkicNLP can translate with a large language model
+([guide](https://github.com/turkic-nlp/turkicnlp/blob/main/docs/llm.md)). Neural tagging of the languages without a
+Stanza model is shown in [notebook 30](notebooks/30_multilingual_models.ipynb).
 
 ---
 
@@ -67,13 +79,25 @@ Essential preprocessing techniques for handling Turkic text in diverse scripts a
 
 | # | Notebook | Task | Methods |
 |---|----------|------|---------|
-| 32 | [Script Transliteration Pipeline](notebooks/32_transliteration_pipeline.ipynb) | Cross-script text normalization & bidirectional transliteration | Script detection, Cyrillic ↔ Latin, Arabic ↔ Latin, Unicode normalization, Turkish İ/I handling, homoglyph detection, mixed-script corpus processing |
+| 32 | [Script Transliteration Pipeline](notebooks/32_transliteration_pipeline.ipynb) | Cross-script text normalization & bidirectional transliteration | Script detection, Cyrillic ↔ Latin, Arabic ↔ Latin, Common Turkic Alphabet, Unicode normalization, Turkish İ/I handling, homoglyph detection, mixed-script corpus processing |
 
 **Chapter reference:** Chapter 3 (Scripts, Encoding, and Orthographic Engineering)
 
 ---
 
-## Part 3 — Thematic Notebooks (7 notebooks)
+## Part 3 — Lexicon (1 notebook)
+
+| # | Notebook | Task | Methods |
+|---|----------|------|---------|
+| 34 | [TurkicLex Lexicon](notebooks/34_lexicon.ipynb) | Dictionary look-up for all 24 languages | `Lexicon` look-up of inflected forms, any script, evidence for readings and translations, meanings, cognates, one word in all languages, dictionary lemmatizer, `lexicon` processor (word-by-word glosses), effect on Apertium, vocabulary coverage, layers and licences |
+
+Needs no neural model and no GPU.
+
+**Chapter reference:** Chapter 8 (Lexicons and Dictionary-Based Morphology)
+
+---
+
+## Part 4 — Thematic Notebooks (8 notebooks)
 
 Advanced use cases built on TurkicNLP's neural models and embeddings.
 
@@ -85,10 +109,10 @@ Advanced use cases built on TurkicNLP's neural models and embeddings.
 | 28 | [Multilingual Transfer](notebooks/28_embeddings_multilingual_transfer.ipynb) | Zero-shot cross-lingual classification | Turkish-trained classifier tested on Uzbek/Azerbaijani/Kyrgyz; MT-augmented multilingual training |
 | 29 | [Toxicity Detection](notebooks/29_toxicity_detection.ipynb) | Safe/toxic text classification | Token-based keyword matching; embedding-based per-language classifier; unified multilingual model for 8 FLORES-200 Turkic languages |
 | 30 | [Multilingual Neural Models](notebooks/30_multilingual_models.ipynb) | Multilingual POS/DepParse/Morph with Glot500 | Shared Glot500 backbone, zero-shot parsing for unseen languages, Stanza vs Glot500 comparison |
-| 31 | [Morpheme Tokenizer](notebooks/31_morpheme_tokenizer.ipynb) | Hybrid neural+FST morpheme segmentation | Surface morpheme segmentation with labeled boundaries, vowel harmony, cross-language comparison |
-| 33 | [Speech Recognition](notebooks/33_speech_recognition.ipynb) | Speech-to-text for 20 Turkic languages (Omnilingual ASR) | `SpeechRecognizer`, model choice (LLM/CTC, 300M–7B), low-memory loading, batch transcription, segments, output scripts & transliteration, input types, long audio, `Pipeline.from_audio` (speech → POS/parsing), LID/CTS/morphemes/translation on transcripts |
+| 31 | [Morpheme Tokenizer](notebooks/31_morpheme_tokenizer.ipynb) | Hybrid FST + neural + dictionary morpheme segmentation | Surface morpheme segmentation with labeled boundaries, vowel harmony, cross-language comparison |
+| 33 | [Speech Recognition](notebooks/33_speech_recognition.ipynb) | Speech-to-text for 20 Turkic languages (Omnilingual ASR) | `SpeechRecognizer`, model choice (LLM/CTC, 300M–7B), batch transcription, segments, output scripts & transliteration, input types, long audio, `Pipeline.from_audio` (speech → POS/parsing), LID/CTS/morphemes/translation on transcripts |
 
-**Chapters:** Chapters 6–8 (Semantics & Lexical Resources, Sequence Labeling & NER, Syntax & Dependency Parsing)
+**Chapter references:** Chapters 5–7 (31), 9 (30), 12 (33), 13–14 (25–29)
 
 
 ---
@@ -138,4 +162,6 @@ FLORES-200 Turkic languages covered by notebook 29:
 
 - **Library:** [https://turkic-nlp.github.io](https://turkic-nlp.github.io)
 - **pip:** `pip install turkicnlp`
+- **Documentation:** [docs](https://github.com/turkic-nlp/turkicnlp/blob/main/docs/README.md)
+- **Lexicon:** [TurkicLex](https://github.com/turkic-nlp/turkic-lex)
 - **Paper:** TurkicNLP: An Open-Source NLP Toolkit for Turkic Languages

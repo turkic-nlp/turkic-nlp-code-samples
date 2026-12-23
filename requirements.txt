@@ -1,3 +1,10 @@
-turkicnlp[all]
+turkicnlp>=0.6.2
+# PyTorch 2.16 cannot load the Stanza models that TurkicNLP uses
+torch<2.16
 jupyter
 ipykernel
+ipywidgets
+# notebook 26
+matplotlib
+# notebooks 27-29
+scikit-learn

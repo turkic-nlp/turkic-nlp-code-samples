@@ -1,9 +1,16 @@
 """
-Generate per-language TurkicNLP Jupyter notebooks.
-Run: python generate_notebooks.py
+First version of the notebooks 01-31 (March 2026, TurkicNLP 0.4 and earlier). Kept for reference.
+
+The notebooks have been edited directly since then: they were moved to TurkicNLP 0.6.2 and got sections on
+transliteration and the lexicon. Running this script would replace them with the outdated versions, so it stops
+unless you call it with --overwrite.
 """
 
-import json, os, textwrap
+import json, os, sys, textwrap
+
+if "--overwrite" not in sys.argv:
+    sys.exit("The notebooks are edited directly now. This script would overwrite 01-31 with outdated "
+             "versions; use --overwrite if you really want that.")
 
 NOTEBOOKS_DIR = "notebooks"
 os.makedirs(NOTEBOOKS_DIR, exist_ok=True)
